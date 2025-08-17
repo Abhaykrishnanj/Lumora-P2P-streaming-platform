@@ -1,0 +1,26 @@
+{
+  "name": "dht-node",
+  "version": "1.0.0",
+  "description": "DHT Node for distributed signaling",
+  "main": "src/dht-node.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/dht-node.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "node-fetch": "^3.3.0",
+    "ws": "^8.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "dht",
+    "webrtc",
+    "distributed",
+    "signaling"
+  ],
+  "author": "Lumora",
+  "license": "MIT"
+} 

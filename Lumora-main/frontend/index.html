@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributed Lumora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Distributed Lumora</h1>
+            <p class="subtitle">DHT-powered peer-to-peer video streaming platform</p>
+        </header>
+
+        <main class="app-grid">
+            <!-- Left Panel: Controls & Network Info -->
+            <div class="control-panel">
+                <div class="card">
+                    <h3>Room Controls</h3>
+                    <div class="input-group">
+                        <input type="text" id="roomId" placeholder="Enter room ID" value="">
+                        <div class="button-group">
+                            <button onclick="createRoom()" class="btn btn-primary">Create Room</button>
+                            <button onclick="joinRoom()" class="btn btn-secondary">Join Room</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Stream Controls</h3>
+                    <div class="button-group">
+                        <button onclick="startStream()" class="btn btn-success">Start Stream</button>
+                        <button onclick="stopStream()" class="btn btn-danger">Stop Stream</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Network Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">Connected Node:</span>
+                            <span id="connectedNode" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Actual DHT Node:</span>
+                            <span id="actualDHTNode" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Room:</span>
+                            <span id="roomAssignment" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Peer ID:</span>
+                            <span id="peerId" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Role:</span>
+                            <span id="connectionType" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Peer Count:</span>
+                            <span id="peerCount" class="value">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Responsible Node:</span>
+                            <span id="responsibleNode" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Connected Peers</h3>
+                    <div id="peersList" class="peers-list">
+                        <p class="no-peers">No peers connected</p>
+                    </div>
+                </div>
+
+                <!-- New Chat Section -->
+                <div class="card">
+                    <h3>Room Chat</h3>
+                    <div class="chat-container">
+                        <div id="chatMessages" class="chat-messages"></div>
+                        <div class="chat-input-group">
+                            <input type="text" id="chatInput" placeholder="Type a message..." maxlength="200">
+                            <button onclick="sendChatMessage()" class="btn btn-primary btn-small">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Panel: Video Display -->
+            <div class="video-panel">
+                <div class="video-container">
+                    <div class="video-item">
+                        <h4>Your Video</h4>
+                        <video id="localVideo" autoplay muted playsinline></video>
+                    </div>
+                    <div class="video-item">
+                        <h4>Remote Video</h4>
+                        <video id="remoteVideo" autoplay playsinline></video>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Status & Debug -->
+            <div class="status-panel">
+                <div class="card">
+                    <h3>System Status</h3>
+                    <p id="status" class="status">Status: Not connected</p>
+                </div>
+
+                <div class="card">
+                    <h3>Debug Console</h3>
+                    <div class="debug-controls">
+                        <button onclick="toggleDebug()" class="btn btn-secondary btn-small">Toggle Debug</button>
+                    </div>
+                    <pre id="debugLog" class="debug-log" style="display: none;"></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="simple-client.js"></script>
+    <script>
+        // Initialize the client when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            client = new SimpleStreamingClient();
+        });
+    </script>
+</body>
+</html> 

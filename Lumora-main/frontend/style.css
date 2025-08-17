@@ -1,0 +1,398 @@
+/* Distributed Lumora Styles */
+/* Updated: 2025-01-XX - Chat and Grid Layout */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Main Grid Layout */
+.app-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr 300px;
+    gap: 20px;
+    min-height: 70vh;
+}
+
+/* Panel Styles */
+.control-panel, .video-panel, .status-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: #4a5568;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+/* Input Groups */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Button Styles */
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5a6fd8;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #4a5568;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #2d3748;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #48bb78;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #f56565;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #e53e3e;
+    transform: translateY(-2px);
+}
+
+/* Info Grid */
+.info-grid {
+    display: grid;
+    gap: 12px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.value {
+    color: #2d3748;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+/* Peers List */
+.peers-list {
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.peer-item {
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: #f7fafc;
+}
+
+.peer-id {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 13px;
+}
+
+.peer-details {
+    font-size: 11px;
+    color: #718096;
+    margin-top: 4px;
+}
+
+.no-peers {
+    text-align: center;
+    color: #718096;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Chat Styles */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 250px;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #f7fafc;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.chat-input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input-group input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.chat-input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.chat-message {
+    margin-bottom: 8px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: white;
+    border-left: 3px solid #667eea;
+}
+
+.chat-message .timestamp {
+    font-size: 11px;
+    color: #718096;
+    margin-right: 8px;
+}
+
+.chat-message .sender {
+    font-weight: 600;
+    color: #4a5568;
+    margin-right: 8px;
+}
+
+.chat-message .text {
+    color: #2d3748;
+}
+
+/* Video Panel */
+.video-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+}
+
+.video-item {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.video-item h4 {
+    margin-bottom: 15px;
+    color: #4a5568;
+    text-align: center;
+}
+
+.video-item video {
+    width: 100%;
+    height: 200px;
+    background: #000;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* Status Panel */
+.status {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    background: #f7fafc;
+    color: #4a5568;
+    border-left: 4px solid #e2e8f0;
+}
+
+.status.connected {
+    background: #f0fff4;
+    color: #22543d;
+    border-left-color: #48bb78;
+}
+
+.status.error {
+    background: #fed7d7;
+    color: #742a2a;
+    border-left-color: #f56565;
+}
+
+.status.connecting {
+    background: #fefcbf;
+    color: #744210;
+    border-left-color: #d69e2e;
+}
+
+/* Debug Console */
+.debug-controls {
+    margin-bottom: 10px;
+}
+
+.debug-log {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: 15px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .app-grid {
+        grid-template-columns: 300px 1fr 250px;
+    }
+}
+
+@media (max-width: 900px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+    
+    .video-container {
+        flex-direction: row;
+    }
+    
+    .video-item video {
+        height: 150px;
+    }
+    
+    .chat-container {
+        height: 200px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .video-container {
+        flex-direction: column;
+    }
+} 
